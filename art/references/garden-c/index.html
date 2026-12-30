@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khu vườn điều ước · Mẫu C</title>
+<style>
+*{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+body{margin:0;color:#fff6d8;background:#081530;font-family:Georgia,serif}
+main{height:100dvh;position:relative;overflow:hidden;isolation:isolate;text-align:center}
+main:before{content:"";position:absolute;inset:-8%;background:linear-gradient(#040e26bf,transparent,#030d20bd),var(--bg) center/cover;filter:blur(24px);z-index:-2}
+.scene{position:absolute;top:49%;left:50%;width:min(119vw,101dvh);aspect-ratio:1;transform:translate(-50%,-45%)}
+.scene:before{content:"";position:absolute;inset:0;background:var(--bg) center/contain;mask-image:linear-gradient(90deg,transparent,#000 10% 88%,transparent),linear-gradient(transparent,#000 15% 76%,transparent);mask-composite:intersect}
+header{position:absolute;top:4%;width:100%;font-size:min(9vw,6dvh);text-shadow:0 2px 10px #04112c}
+header:before{display:block;content:"─  ✦  ─";font:16px Georgia;color:#ffda88;letter-spacing:3px}
+header.bloom{font-size:min(7vw,4dvh);top:2%}
+header i{display:block;color:#ffdc8b;font-size:1.6em;line-height:1}
+button{font:17px Georgia,serif;cursor:pointer;min-width:48px;min-height:48px;color:inherit;border:1px solid #ffda88;background:#091931ee;border-radius:40px;padding:10px 24px;touch-action:manipulation}
+button:focus-visible,button:hover{outline:2px solid white;outline-offset:3px}
+.point{position:absolute;transform:translate(-50%,-50%);width:max(48px,11%);aspect-ratio:1;padding:0;border-radius:50%;font-size:min(7vw,5dvh);background:radial-gradient(circle at 35% 20%,#fffe,transparent 18%),radial-gradient(#102549df,var(--color,#9f5700));box-shadow:0 0 18px #ffd36a,inset 0 0 8px white}
+.point.used{opacity:.65}
+.point.orb:before{position:absolute;content:"";height:38%;bottom:100%;left:50%;width:2px;background:#ffdf87}
+footer{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));width:100%}
+#hold{display:block;margin:0 auto 8px;width:64px;height:64px;border-radius:50%;padding:0;font-size:32px;color:#ffdc80;background:radial-gradient(closest-side,#0b1837 88%,transparent 90%),conic-gradient(gold var(--p,0%),#715e43 0);user-select:none}
+#hint{font-size:16px;line-height:1.4;text-shadow:0 1px 5px black}
+dialog{width:min(90vw,530px);max-height:90dvh;overflow:auto;border:1px solid #d1a061;outline:1px solid #ba8d4e;outline-offset:-10px;border-radius:24px;text-align:center;color:#522f30;background:radial-gradient(ellipse at top,#fffdf3,#ffeed7 75%,#f5cbba);padding:clamp(24px,5vw,48px);box-shadow:0 0 60px #ffbaa746}
+dialog::backdrop{background:#02082670;backdrop-filter:blur(3px)}
+dialog h2{font:italic clamp(32px,5vw,48px) Georgia;margin:12px 0;color:#833c49}
+dialog p{font:clamp(17px,2.5vw,21px)/1.55 Georgia}
+dialog button{color:#fff6d8;font-size:16px;margin:4px;padding:8px 16px}
+#again{background:none;color:#6f3843;border-color:#b67a6e}
+.flower{font-size:30px;color:#bd6271}
+@media(max-aspect-ratio:1/1){header,header.bloom{top:9%}footer{bottom:8%}}
+@media(max-height:620px){#hold{width:48px;height:48px;margin-bottom:2px}footer{bottom:3%}header:before{display:none}}
+</style>
+<main>
+<div class="scene"></div><header></header><footer></footer>
+</main>
+<dialog aria-labelledby="title">
+<div class="flower">✧　❀　✧</div>
+<h2 id="title">An thân mến,</h2>
+<p>Nhớ lần mình hẹn nhau sẽ trở lại biển vào mùa sau không? Tuổi mới này, mong bạn có thật nhiều dịp để biến những lời hẹn như thế thành kỷ niệm.</p>
+<p>Và dù có bận đến đâu, mình vẫn luôn có thời gian nghe bạn kể chuyện đến tận khuya.</p>
+<p><i>Chúc mừng sinh nhật, An!</i></p>
+<button id="closeLetter">Ngắm hoa</button>
+<button id="again">Xem lại</button>
+</dialog>
+<script>
+const select = s => document.querySelector(s)
+const stages = ['growth','memories','wish','bloom']
+const titles = ['Trưởng thành','Ký ức','Điều ước','Chúc mừng sinh nhật<i>An</i>']
+const scene = select('.scene'), footer = select('footer'), letter = select('dialog')
+let stage, frame
+function show(n){
+  cancelAnimationFrame(frame)
+  stage=n
+  const path=n===3?'../tree-c.png':stages[n]+'.png'
+  select('main').style.setProperty('--bg','url('+path+')')
+  select('header').className=stages[n]
+  select('header').innerHTML=titles[n]
+  scene.replaceChildren()
+  footer.replaceChildren()
+  if(n<2) points(n)
+  if(n===2) wish()
+  if(n===3){
+    footer.innerHTML='<button>✧　Mở thư</button>'
+    footer.firstChild.onclick=()=>letter.showModal()
+  }
+}
+function points(n){
+  const positions=n?[[28,63],[50,44],[70,55]]:[[27,22],[84,36],[30,63]]
+  const labels=['Ảnh biển','Lá thư','Hộp quà']
+  const touch=matchMedia('(pointer:coarse)').matches?'Chạm':'Nhấp'
+  footer.innerHTML='<button>'+touch+(n?' vào quả cầu để mở':' vào đốm sáng')+'</button>'
+  positions.forEach(([x,y],i)=>{
+    const b=document.createElement('button')
+    b.className=n?'point orb':'point'
+    b.style.cssText='left:'+x+'%;top:'+y+'%;--color:'+ (n?['#439deb','#ea9f29','#f5779b'][i]:'#f9ab1d')
+    b.textContent=n?['🖼️','✉︎','🎁'][i]:'✦'
+    b.ariaLabel=n?labels[i]:'Đốm sáng '+(i+1)
+    b.onclick=()=>{
+      b.classList.add('used')
+      b.textContent='✓'
+      if(n) memory(i)
+      if(!scene.querySelector(':not(.used)')){
+        footer.firstChild.textContent=n?'Gửi điều ước':'Mở ký ức'
+        footer.firstChild.onclick=()=>show(n+1)
+      }
+    }
+    scene.append(b)
+  })
+  footer.firstChild.onclick=()=>scene.querySelector(':not(.used)').click()
+}
+function memory(i){
+  const d=document.createElement('dialog')
+  d.innerHTML='<img style="display:block;width:100%;max-height:65dvh;object-fit:contain"><button>Đóng</button>'
+  d.firstChild.src='../memory-'+['photo','letter','gift'][i]+'-'+(innerWidth>innerHeight?'desktop':'mobile')+'.png'
+  d.firstChild.alt=['Ngày bên biển','Gửi bạn','Món quà nhỏ'][i]
+  d.onclick=()=>d.close()
+  d.onclose=()=>d.remove()
+  document.body.append(d)
+  d.showModal()
+}
+function wish(){
+  footer.innerHTML='<button id="hold" aria-label="Giữ để ước">✦</button><div id="hint">Nhấn giữ để ước</div>'
+  const b=select('#hold')
+  b.onpointerdown=e=>{
+    b.setPointerCapture(e.pointerId)
+    const start=performance.now()
+    function tick(now){
+      const progress=(now-start)/30
+      b.style.setProperty('--p',progress+'%')
+      if(progress>=100)show(3)
+      else frame=requestAnimationFrame(tick)
+    }
+    frame=requestAnimationFrame(tick)
+  }
+  b.onpointerup=b.onpointercancel=()=>{
+    cancelAnimationFrame(frame)
+    b.style.removeProperty('--p')
+  }
+  b.onclick=e=>{if(!e.detail)show(3)}
+}
+select('#closeLetter').onclick=()=>letter.close()
+select('#again').onclick=()=>{letter.close();show(0)}
+const key=location.hash.slice(1)
+show(key==='letter'?3:Math.max(0,stages.indexOf(key)))
+if(key==='letter')letter.showModal()
+</script>
+</html>

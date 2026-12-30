@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khu vườn điều ước · Mẫu di động</title>
+<style>
+body{margin:0;background:#0b2219;color:#fff6dc}
+main{position:relative;height:100dvh;max-width:56.25dvh;margin:auto;text-align:center;
+background:linear-gradient(#041c17aa,transparent 40%,transparent 67%,#041810ee),url(mobile-bg.png) center/cover}
+h1{position:absolute;top:max(10%,calc(env(safe-area-inset-top) + 28px));width:100%;margin:0;font:normal min(14vw,6.6dvh)/1 Georgia,serif;letter-spacing:-.04em;text-shadow:0 2px 12px #142415}
+i{display:block;color:#ffe4a5}
+button{position:absolute;cursor:pointer;color:inherit;background:none;border:none;touch-action:manipulation}
+button:focus-visible{outline:3px solid white}
+#sound{right:12px;top:calc(env(safe-area-inset-top) + 8px);width:48px;height:48px;border-radius:50%;background:#08241eb3;border:1px solid #ffe6ab77}
+#seed{left:34%;width:34%;top:34%;height:28%;border-radius:50%}
+#action{bottom:calc(env(safe-area-inset-bottom) + 5%);left:50%;transform:translateX(-50%);min-height:52px;white-space:nowrap;padding:0 22px;background:#102c21e6;border:1px solid #f9d99d;border-radius:32px;font:16px sans-serif}
+#action::before{content:"✦";color:#ffd27a;margin-right:10px}
+</style>
+<main>
+<h1>Khu vườn<i>điều ước</i></h1>
+<button id="sound" aria-label="Âm thanh" aria-pressed="false">
+<svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round">
+<path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="waves" d="m16 9 6 6m0-6-6 6"/></svg>
+</button>
+<button id="seed" aria-label="Gieo hạt"></button>
+<button id="action" aria-live="polite">Chạm vào hạt để gieo</button>
+</main>
+<script>
+const sound = document.querySelector('#sound')
+sound.onclick = () => {
+  sound.ariaPressed = String(sound.ariaPressed !== 'true')
+  document.querySelector('#waves').setAttribute('d', sound.ariaPressed === 'true'
+    ? 'M16 8Q20 12 16 16M19 5Q25 12 19 19' : 'm16 9 6 6m0-6-6 6')
+}
+const action = document.querySelector('#action')
+document.querySelector('#seed').onclick = action.onclick = () => {
+  action.textContent = action.textContent.startsWith('Chạm') ? 'Đã chọn gieo hạt · Thử lại' : 'Chạm vào hạt để gieo'
+}
+</script>
+</html>

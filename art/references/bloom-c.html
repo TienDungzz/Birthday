@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nở hoa · C</title>
+<style>
+body{margin:0;background:#040d29;color:#fff2cf;text-align:center}
+main{position:relative;height:100dvh;overflow:hidden;isolation:isolate}
+main:before{content:"";position:absolute;inset:-5%;background:linear-gradient(#03112e66,#050d24aa),url(tree-c.png) center/cover;filter:blur(18px);z-index:-2}
+img{position:absolute;left:50%;top:48%;transform:translate(-50%,-45%);width:min(116vw,104dvh);height:auto;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 88%,transparent),linear-gradient(transparent,#000 15%,#000 76%,transparent);mask-composite:intersect}
+header{position:absolute;top:3%;width:100%;font: min(5dvh,8vw) Georgia,serif;text-shadow:0 2px 8px #010718}
+i{display:block;color:#ffe59c;font-size:1.6em;line-height:1;text-shadow:0 0 18px #ffb83988}
+button{position:absolute;background:#05132bee;color:inherit;border:1.5px solid #ffda88;border-radius:60px}
+.letter{bottom:max(6%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:22px Georgia,serif;padding:12px 32px;white-space:nowrap}
+.sound{top:max(16px,env(safe-area-inset-top));right:16px;width:46px;height:46px}
+@media(max-aspect-ratio:1/1){header{top:8%;font-size:min(3.5dvh,8vw)}.letter{bottom:10%}main:before{background:linear-gradient(#030e2d 14%,transparent 45%,#051323 90%),url(tree-c.png) center/cover}}
+</style>
+<main>
+<img src="tree-c.png" alt="Cây điều ước nở hoa">
+<header>Chúc mừng sinh nhật<i>An</i></header>
+<button class="sound" aria-label="Tắt tiếng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h4l6-5v16l-6-5H3Z M16 9l6 6m0-6-6 6"/></svg></button>
+<button class="letter">✉︎　Mở thư</button>
+</main>
+</html>
