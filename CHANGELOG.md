@@ -1,7 +1,16 @@
 # Nhật ký thay đổi
 
+## 2027-01-01
+
+- Tinh chỉnh tán cây C với cánh hoa cong, 450 lá, vân thân, rễ phụ và bóng gốc. Nới khung dọc để giữ trọn tán. Thêm kiểm thử hình học và phép đo bản build trên Chromium trong 60 giây mỗi cảnh.
+- Thay thân cây thử bằng mô hình Blender theo mẫu C, thêm nhụy hoa, ánh sáng đêm, sao và cánh hoa rơi. Kiểm tra GLB thật ở bốn tỷ lệ màn hình và kiểm tra vùng tiêu đề khi xoay ngang.
+- Dựng hạt trong Blender, xuất GLB và thêm shader ánh sáng màu hổ phách. Kiểm thử trình duyệt xác nhận tải đúng mô hình.
+- Thêm chuyển động gieo hạt 3D, lùi camera, cây lớn dần và hoa nở trên nền ảnh. Chặn gieo lặp và hỗ trợ giảm chuyển động.
+- Cập nhật mô tả bản thử Phase 2 và kiểm thử trình tự chuyển động.
+
 ## 2026-12-30
 
+- Bắt đầu Phase 2 trên nhánh phase/2. Thay cảnh sao bằng nguyên mẫu hạt giống và cây nở hoa 3D, thêm thống kê WebGL và cập nhật kiểm thử camera, chuyển cảnh.
 - Hoàn tất Phase 1. Đã duyệt bố cục 03–06A theo mẫu C và kiểm tra lại luồng tương tác trên desktop và mobile giả lập.
 - Thêm mẫu tương tác 2D theo cây C, thư sinh nhật 06A và 10 ảnh đối chiếu. Đã thử luồng từ chương 03 đến mở thư và xem lại trên Chromium ở 1280×720 và 390×844.
 - Chốt [mẫu cây C](art/references/tree-c.png) làm chuẩn cho chương 03–06 trên cả desktop và mobile.

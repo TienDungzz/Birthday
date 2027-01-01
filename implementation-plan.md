@@ -74,10 +74,15 @@ Thư dùng tên An và lời hẹn đi biển minh họa. Ngắm hoa đóng thư
 
 ## Phase 2 — Dựng khu vườn và camera
 
+- [x] Dùng nền WebP, [hạt Blender](art/models/seed.blend) và [cây Blender](art/models/tree.blend) theo mẫu C. Mục tiêu chất lượng hình ảnh từ 8/10 khi duyệt trên desktop và mobile. Hạt xoay, nhấp nhô và vùi xuống đất khi gieo. Camera lùi ra khi cây lớn và hoa nở trong bản thử tải.
+
+**Đang thực hiện** — Đã có camera cận hạt và toàn cây, nền vườn tĩnh, ụ đất 3D và cảnh thử tải. Chromium dùng SwiftShader ghi nhận 7 lượt vẽ với 22.360 tam giác ở cảnh hạt, 12 lượt với 108.358 tam giác ở cảnh 900 hoa. Bảy kiểm thử, build và chuyển cảnh trên Chromium đạt, gồm xoay ngang 844×390 và giảm chuyển động. [Ảnh đối chiếu desktop và mobile](art/reviews/tree-refined.webp). Đã thêm ánh sáng đêm, sao và cánh hoa. Còn cần duyệt hình ảnh và đo trên điện thoại thật.
+
+- [x] Đo mỗi cảnh 60 giây trên Chromium SwiftShader. Dung lượng trong ngân sách, thời gian khung hình vượt mục tiêu. Xem [kết quả](mobile-feasibility.md).
 - [ ] Đo cảnh mở đầu và thử tải cảnh hoa nở theo [tiêu chí trên điện thoại](mobile-feasibility.md) trước khi dựng chi tiết toàn bộ khu vườn.
 
-- [ ] Thay ngôi sao bằng địa hình, bầu trời, ánh sáng và vị trí trồng cây theo mẫu đã duyệt.
-- [ ] Thiết lập góc cận hạt giống, góc toàn cây và vùng hiển thị lời chúc. Cập nhật kiểm thử trình duyệt theo cảnh mới.
+- [x] Thay ngôi sao bằng địa hình, bầu trời, ánh sáng và vị trí trồng cây theo mẫu đã duyệt.
+- [x] Thiết lập góc cận hạt giống, góc toàn cây và vùng hiển thị lời chúc. Cập nhật kiểm thử trình duyệt theo cảnh mới.
 
 **Hoàn thành khi** đổi kích thước hoặc xoay màn hình vẫn thấy mục tiêu và đọc được lời dẫn.
 

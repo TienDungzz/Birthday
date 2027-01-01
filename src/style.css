@@ -1,0 +1,140 @@
+body {
+  margin: 0;
+  background: #062a28;
+  color: #fff5dd;
+}
+main {
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(./garden.webp) center 70% / cover;
+  z-index: -3;
+}
+main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(#031b1aaa, transparent 36%, transparent 70%, #051710cc);
+}
+main[data-view='bloom']::before {
+  filter: brightness(0.58) hue-rotate(68deg) saturate(0.94);
+}
+main[data-view='bloom']::after {
+  background: linear-gradient(#030927ed, #161d57a6 43%, #57275855 62%, #031a28a8);
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+h1 {
+  margin: 0;
+  position: absolute;
+  top: max(4%, env(safe-area-inset-top));
+  width: 100%;
+  font:
+    normal min(7dvh, 10vw) / 1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  text-shadow: 0 2px 14px #001820;
+}
+h1:before {
+  content: '─  ✦  ─';
+  display: block;
+  font: min(3dvh, 18px) Georgia;
+  letter-spacing: 3px;
+  color: #ffdc89;
+  margin-bottom: 0.35em;
+}
+i {
+  color: #ffe3a1;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+  min-height: 48px;
+  min-width: 48px;
+  touch-action: manipulation;
+}
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+#target {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 33%;
+  width: min(20dvh, 40vw);
+  border: 0;
+  background: none;
+  border-radius: 50%;
+}
+#action {
+  position: absolute;
+  bottom: max(6%, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 40px;
+  padding: 13px 28px;
+  background: #08291ef5;
+  border: 1px solid #ffda88;
+  box-shadow: 0 4px 22px #00150daa;
+  white-space: nowrap;
+  font:
+    clamp(16px, 2.4dvh, 22px) Georgia,
+    serif;
+}
+#action:before {
+  content: '✦';
+  margin-right: 14px;
+  color: #ffd880;
+}
+output {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #000d;
+  color: white;
+  font: 12px monospace;
+  padding: 5px;
+}
+@media (max-aspect-ratio: 4/5) {
+  h1 {
+    top: max(8%, env(safe-area-inset-top));
+    font-size: min(6dvh, 13vw);
+  }
+  i {
+    display: block;
+  }
+  main[data-view='bloom'] h1 {
+    font-size: min(5dvh, 8vw);
+  }
+}
+@media (max-height: 460px) {
+  h1:before {
+    display: none;
+  }
+  #action {
+    bottom: 2%;
+    padding: 6px 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main::before {
+    transition: filter 1.5s ease;
+  }
+  main[data-view='planting']::before {
+    transition-delay: 1.15s;
+    filter: brightness(0.58) hue-rotate(68deg) saturate(0.94);
+  }
+}
