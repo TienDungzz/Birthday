@@ -61,6 +61,10 @@ try {
   const page = await coldStart()
   await sample(page, 'seed')
   await page.tap('#target')
+  for (const stage of ['sprout', 'sapling', 'buds']) {
+    await page.waitForSelector('main[data-view=' + stage + '] #action:enabled')
+    await page.tap('#action')
+  }
   await sample(page, 'bloom')
 } finally {
   await browser.close()

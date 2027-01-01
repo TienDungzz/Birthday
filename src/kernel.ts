@@ -22,9 +22,10 @@ const kernel = new ShaderMaterial({
       float fire = exp(-10. * dot(p.xy + vec2(0., .51), p.xy + vec2(0., .51)));
       float shine = pow(max(dot(normal, normalize(vec3(.47,.55,1.))), 0.), 27.);
       vec3 color = mix(vec3(.15,.016,.006), vec3(.93,.27,.045), sun * sun);
-      float grain = sin(95. * p.y + 13. * sin(9. * p.x + 7. * p.z));
-      color *= 1. + .055 * grain;
-      color += fire * vec3(1.42,.49,.028) + edge * vec3(2.,1.,.36) + shine * vec3(.8,.54,.29);
+      float angle = atan(p.z,p.x) - p.y * 1.1;
+      float grain = sin(91. * angle + 9. * sin(13. * p.y + angle * 4.));
+      color *= 1. + .17 * grain + .16 * sin(27. * angle + 5. * p.y);
+      color += fire * vec3(2.25,.83,.084) + edge * vec3(3.,1.75,.6) + shine * vec3(.8,.54,.29);
       gl_FragColor = vec4(color,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>

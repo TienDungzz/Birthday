@@ -2,7 +2,8 @@ import { expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { Box3 } from 'three'
-import { createSeed, framing, plantingPose } from '../src/scene'
+import { createJourney, plantingPose, stages } from '../src/growth'
+import { createSeed, framing } from '../src/scene'
 import { createTree } from '../src/tree'
 
 const bytes = readFileSync('src/tree.glb')
@@ -25,13 +26,27 @@ test.each([320 / 568, 390 / 844, 16 / 9, 844 / 390])('frames plant at aspect %f'
   }
 })
 
-test('buries the seed before growth and opens flowers last', () => {
-  expect(plantingPose(0).fall).toBe(0)
-  expect(plantingPose(0.25).lift).toBeGreaterThan(0)
-  expect(plantingPose(1.15)).toMatchObject({ fall: 1, growth: 0 })
-  expect(plantingPose(2).growth).toBeGreaterThan(0)
-  expect(plantingPose(2).flowers).toBe(0)
-  expect(plantingPose(3.4)).toMatchObject({ distance: 1, growth: 1, flowers: 1 })
+test('grows the sprout, trunk, branches, leaves and buds before bloom', () => {
+  expect(plantingPose(1.15)).toMatchObject({ fall: 1, sprout: 0 })
+  expect(plantingPose(3)).toMatchObject({ sprout: 1, sapling: 0 })
+  expect(plantingPose(5)).toMatchObject({ sapling: 1, trunk: 0 })
+  expect(plantingPose(6).trunk).toBeGreaterThan(0)
+  expect(plantingPose(7).branches).toBeGreaterThan(0)
+  expect(plantingPose(9).leaves).toBeGreaterThan(0)
+  expect(plantingPose(10)).toMatchObject({ buds: 1, flowers: 0 })
+  expect(plantingPose(13).flowers).toBe(1)
+})
+
+test.each([true,false])('preserves stage order and ignores repeat input, reduced=%s', reduced => {
+  const journey = createJourney(null)
+  for (const next of stages.slice(1)) {
+    journey.advance(0)
+    journey.advance(300)
+    expect(journey.sample(reduced ? 0 : 6000, reduced)).toBe(next.at)
+    expect(journey.stage).toBe(next)
+  }
+  journey.advance(7000)
+  expect(journey.stage.id).toBe('seed')
 })
 
 test('keeps the blossom and leaf geometry within the mobile triangle budget', () => {

@@ -24,10 +24,10 @@ main::after {
   z-index: -2;
   background: linear-gradient(#031b1aaa, transparent 36%, transparent 70%, #051710cc);
 }
-main[data-view='bloom']::before {
+main[data-night='true']::before {
   filter: brightness(0.58) hue-rotate(68deg) saturate(0.94);
 }
-main[data-view='bloom']::after {
+main[data-night='true']::after {
   background: linear-gradient(#030927ed, #161d57a6 43%, #57275855 62%, #031a28a8);
 }
 canvas {
@@ -133,8 +133,18 @@ output {
   main::before {
     transition: filter 1.5s ease;
   }
-  main[data-view='planting']::before {
-    transition-delay: 1.15s;
-    filter: brightness(0.58) hue-rotate(68deg) saturate(0.94);
+  main::after {
+    transition: opacity 1s ease;
+  }
+}
+main[data-view='buds'][data-night='false']::before {
+  filter: brightness(.86) sepia(.24) saturate(1.2);
+}
+main[data-view='buds'][data-night='false']::after {
+  background: linear-gradient(#431b4599, #ffb95824 53%, #28253099);
+}
+@media (max-aspect-ratio: 4/5) {
+  main:not([data-view='seed']):not([data-view='planting']) h1 {
+    font-size: min(5dvh, 8vw);
   }
 }

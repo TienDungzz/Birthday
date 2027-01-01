@@ -88,9 +88,13 @@ Thư dùng tên An và lời hẹn đi biển minh họa. Ngắm hoa đóng thư
 
 ## Phase 3 — Tạo quá trình sinh trưởng
 
+**Đang thử nghiệm** — Hạt v3 giữ bố cục đã duyệt, bổ sung gân nổi, nụ vàng và ánh sáng đáy. Cần duyệt lại hạt và chuyển động từ mầm sang cây C. Các cảnh dừng sau mỗi bước. Chưa nghiệm thu trên điện thoại thật.
+
+Đã kiểm tra 9 bài Vitest, build và cả năm cảnh trên Chromium ở [desktop](art/reviews/growth-desktop.webp) và [mobile giả lập](art/reviews/growth-mobile.webp), gồm xoay ngang, giảm chuyển động và xem lại.
+
 - [ ] Đối chiếu gốc, điểm phân cành và ngọn với mẫu C trên khung dọc và ngang. Giữ nguyên tỷ lệ cây khi đổi kích thước cửa sổ.
 
-- [ ] Tách trạng thái chương khỏi mã vẽ Three.js. Kiểm thử thứ tự chuyển chương, thao tác lặp và đặt lại.
+- [x] Tách trạng thái chương khỏi mã vẽ Three.js. Kiểm thử thứ tự chuyển chương, thao tác lặp và đặt lại.
 - [ ] Dựng các trạng thái hạt, mầm, thân, cành, lá và nụ. Giữ gốc cố định và dành điểm neo cho ký ức.
 
 **Hoàn thành khi** có thể chạy lại quá trình lớn lên mà cây không nhảy vị trí hoặc sinh thêm bản sao.

@@ -2,6 +2,7 @@
 
 ## 2027-01-01
 
+- Thêm viền, gân lá, nụ vàng và ánh sáng đáy hạt trong Blender và Three.js. Tách hành trình thành năm cảnh 3D có thể xem lại từng bước, hỗ trợ giảm chuyển động.
 - Tinh chỉnh tán cây C với cánh hoa cong, 450 lá, vân thân, rễ phụ và bóng gốc. Nới khung dọc để giữ trọn tán. Thêm kiểm thử hình học và phép đo bản build trên Chromium trong 60 giây mỗi cảnh.
 - Thay thân cây thử bằng mô hình Blender theo mẫu C, thêm nhụy hoa, ánh sáng đêm, sao và cánh hoa rơi. Kiểm tra GLB thật ở bốn tỷ lệ màn hình và kiểm tra vùng tiêu đề khi xoay ngang.
 - Dựng hạt trong Blender, xuất GLB và thêm shader ánh sáng màu hổ phách. Kiểm thử trình duyệt xác nhận tải đúng mô hình.

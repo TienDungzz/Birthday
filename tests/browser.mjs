@@ -11,12 +11,16 @@ try {
       isMobile: touch,
       viewport: touch ? { width: 390, height: 844 } : { width: 1280, height: 720 },
     })
+    page.setDefaultTimeout(60000)
     const errors = []
+    page.on('console', msg => {
+      if (msg.text().includes('Shader Error')) errors.push(msg.text())
+    })
     page.on('pageerror', (error) => errors.push(error.message))
     await page.goto('http://127.0.0.1:5173/?qa')
     const activate = (selector) => (touch ? page.tap(selector) : page.click(selector))
-    for (const view of ['seed', 'bloom']) {
-      await page.waitForSelector('main[data-view="' + view + '"] canvas')
+    for (const view of ['seed', 'sprout', 'sapling', 'buds', 'bloom']) {
+      await page.waitForSelector('main[data-view="' + view + '"] #action:enabled')
       assert.equal(await page.getAttribute('main', 'data-model'), 'blender')
       const report = await page.innerText('output')
       console.log(view, page.viewportSize(), report)
@@ -27,7 +31,8 @@ try {
       if (process.env.SHOTS) await page.screenshot({ path: '/tmp/' + view + touch + '.png' })
       if (view === 'seed') {
         await activate('#target')
-        await page.waitForSelector('main[data-view=planting] #action:disabled')
+      } else if (view !== 'bloom') {
+        await activate('#action')
       }
     }
     await page.setViewportSize({ width: 844, height: 390 })
@@ -41,8 +46,10 @@ try {
     await activate('#action')
     await page.waitForSelector('main[data-view="seed"] #target')
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await activate('#action')
-    assert.equal(await page.getAttribute('main', 'data-view'), 'bloom')
+    for (const stage of ['sprout', 'sapling', 'buds', 'bloom', 'seed']) {
+      await activate('#action')
+      assert.equal(await page.getAttribute('main', 'data-view'), stage)
+    }
     assert.deepEqual(errors, [])
     await page.close()
   }

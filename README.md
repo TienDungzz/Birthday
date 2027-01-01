@@ -2,7 +2,7 @@
 
 **The Garden of Wishes** là dự án thiệp sinh nhật 3D tương tác trên trình duyệt, xây dựng bằng Three.js, TypeScript và Vite. Trong trải nghiệm dự kiến, người nhận sẽ gieo hạt, chăm cây, mở những ký ức trên cành và gửi điều ước. Khi cây nở hoa, bức thư sinh nhật sẽ hiện ra.
 
-**Tiến độ** — Đã hoàn thành Phase 0 và Phase 1. Bộ mockup 2D đã được duyệt. Phase 2 đang thử hai góc camera. Chọn hạt giống để xem hạt vùi xuống đất, camera lùi ra và cây lớn dần với 900 bông hoa. Chọn “Về hạt giống” để quay lại. Phase 1 đã chọn **The Secret Garden — Khu vườn bí mật** làm bối cảnh duy nhất. [Ba ý tưởng khu vườn](ideas.md) ghi lại lựa chọn này và hai phương án tham khảo.
+**Tiến độ** — Đã hoàn thành Phase 0 và Phase 1. Bộ mockup 2D đã được duyệt. Phase 3 đang thử các bước sinh trưởng. Gieo hạt rồi chọn “Đón nắng”, “Để cây lớn lên” và “Đánh thức hoa” để đi qua mầm, cây non, cây có nụ và cây nở hoa. Chọn “Về hạt giống” để quay lại. Phase 1 đã chọn **The Secret Garden — Khu vườn bí mật** làm bối cảnh duy nhất. [Ba ý tưởng khu vườn](ideas.md) ghi lại lựa chọn này và hai phương án tham khảo.
 
 ## Chạy thử
 
@@ -41,11 +41,11 @@ Kiểm thử trình duyệt dùng Chromium đã cài trên máy. Nếu tệp th�
 
 Sau khi chạy Vite, mở đường dẫn `/art/references/garden-c/index.html` để thử các chương 03–06A. Thêm `#letter` để đọc thẳng thư mẫu. [Xem các bố cục](implementation-plan.md).
 
-## Đo thử Phase 2
+## Xem từng cảnh và đo hiệu năng
 
 Mở `/?qa` để xem số lượt vẽ, số tam giác và phân vị 95 của khoảng cách giữa tối đa 120 khung hình gần nhất. Dùng `/?qa&view=bloom` để mở thẳng cảnh hoa. Chờ đủ khung hình trước khi so sánh. Tắt chế độ giảm chuyển động khi đo vì chế độ này dừng vòng lặp vẽ.
 
-Hạt, ụ đất, đốm sáng và cây dùng Three.js. Hậu cảnh gồm vườn và bầu trời dùng ảnh WebP tĩnh. Chuỗi gieo hạt và nở hoa kéo dài khoảng 3,3 giây để thử tải. Khi bật giảm chuyển động, cảnh đổi ngay. Các chương trung gian vẫn ở bản mẫu 2D.
+Hạt, ụ đất, đốm sáng và cây dùng Three.js. Hậu cảnh gồm vườn và bầu trời dùng ảnh WebP tĩnh. Mỗi lần nhấn chỉ tiến một bước. Bốn chuyển cảnh dài tổng cộng 13 giây, chưa gồm thời gian chờ thao tác. Giảm chuyển động giữ đủ các bước và bỏ qua hoạt ảnh. Dùng `/?view=sprout`, `/?view=sapling` và `/?view=buds` để xem riêng từng giai đoạn. Tưới mưa, thu ký ức và gửi điều ước vẫn ở bản mẫu 2D.
 
 ## Hạt giống Blender
 

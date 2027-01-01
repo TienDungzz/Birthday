@@ -21,12 +21,12 @@ def material(name, rgb, metal, rough, emission):
 
 
 amber = material("Sunstone", (1, .35, .035), .28, .26, (0, 0, 0))
-gold = material("Gilt", (1, .55, .12), .56, .24, (.38, .095, .005))
+gold = material("Gilt", (1, .55, .12), .56, .24, (.19, .041, .002))
 light = material("Light", (1, .83, .37), .18, .22, (1, .56, .1))
 
 
 def surface(t, a, offset=0):
-    radius = .51 * sin(pi*t)**.78 * (1.22 - .66*t)
+    radius = .55 * sin(pi*t)**.78 * (1.22 - .66*t)
     radius *= 1 + .036*cos(6*a - 5*t)
     return Vector((.19*t**5 + (radius+offset)*sin(a),
                    -(radius+offset)*cos(a), 1.52*t-.85))
@@ -66,8 +66,8 @@ def leaf(base, start, side):
     for i in range(13):
         f = i/12
         t = start + .205*f
-        angle = base + t*1.22 + side*(.46*f + .09*sin(f*pi))
-        width = .14*sin(pi*f)**.8
+        angle = base + t*1.22 + side*(.63*f + .105*sin(f*pi))
+        width = .195*sin(pi*f)**.8
         row = []
         for j in range(-2,3):
             height = .012 + (.044-.016*abs(j))*sin(pi*f)
@@ -75,7 +75,23 @@ def leaf(base, start, side):
         rows.append(row)
         spine.append(row[2])
     grid("Embossed leaf", rows, gold)
-    strand("Midrib", spine, .007, light)
+    strand("Midrib", spine, .009, light)
+    for sign in [-1, 1]:
+        strand("Leaf rim", [row[2+2*sign] for row in rows], .006, light)
+        for j in [3,6,9]:
+            strand("Vein", [rows[j][2], rows[j+1][2+sign], rows[j+2][2+2*sign]], .005, light)
+
+
+def bud(base, t, side):
+    points = [surface(t+.11*f, base+1.22*t+side*.38*f, .015+.021*f)
+              for f in (j/8 for j in range(9))]
+    strand("Bud stalk", points, .009, gold)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, location=points[-1])
+    bead = bpy.context.object
+    bead.name = "Dew"
+    bead.scale = (.031, .031, .046)
+    bead.data.materials.append(gold)
+    bpy.ops.object.shade_smooth()
 
 
 body = grid("Kernel", [[surface(j/48, i*pi/32) for i in range(64)]
@@ -83,13 +99,16 @@ body = grid("Kernel", [[surface(j/48, i*pi/32) for i in range(64)]
 for i in range(4):
     base = i*pi/2 - .6
     strand("Stem", [surface(j/48, base+j/48*1.22, .012) for j in range(49)], .017, light)
+    bud(base, .32, 1)
+    bud(base, .57, 1)
     for k in range(5):
         leaf(base, .09 + .132*k, (-1)**k)
-curl = [Vector((.19+.135*(cos(pi*f)-1)+.055*sin(pi*f), 0,
+curl = [Vector((.19+.16*(cos(pi*f)-1)+.055*sin(pi*f), 0,
                 .67+.295*sin(2.38*f))) for f in (j/32 for j in range(33))]
 strand("Tendril", [surface(.92, pi/2), surface(.98, pi/2)] + curl, .024, gold)
 bpy.context.view_layer.objects.active = body
 bpy.ops.object.select_all(action='SELECT')
+bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'art/models/seed.blend'), compress=True)
 bpy.ops.object.join()
 bpy.ops.export_scene.gltf(filepath=str(root/'src/seed.glb'), export_format='GLB')

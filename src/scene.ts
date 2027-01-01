@@ -115,20 +115,3 @@ export function halo() {
     }),
   )
 }
-
-// Seconds since activation. The seed disappears below the soil before growth starts.
-export function plantingPose(seconds: number) {
-  const ease = (value: number) => {
-    const x = Math.min(1, Math.max(0, value))
-    return x * x * (3 - 2 * x)
-  }
-  const fall = ease(seconds / 1.15)
-  const growth = ease((seconds - 1.15) / 1.75)
-  return {
-    fall,
-    lift: 0.23 * Math.sin(Math.PI * ease(seconds / 0.55)),
-    distance: ease((seconds - 0.85) / 2.05),
-    growth,
-    flowers: ease((seconds - 2.35) / 0.95),
-  }
-}

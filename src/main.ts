@@ -14,7 +14,9 @@ import {
   MeshBasicMaterial,
   OctahedronGeometry,
 } from 'three'
-import { createSeed, framing, ground, halo, plantingPose } from './scene'
+import { createJourney, plantingPose } from './growth'
+import { createBuds, createSapling, rigWood } from './sapling'
+import { createSeed, framing, ground, halo } from './scene'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import treeUrl from './tree.glb?url'
 import { createTree } from './tree'
@@ -56,7 +58,11 @@ scene.add(key, new HemisphereLight(0xfff5ef, 0xffbe82, 1.35), seed, glow, soil, 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const params = new URLSearchParams(location.search)
 output.hidden = !params.has('qa')
-let bloom = params.get('view') === 'bloom'
+const journey = createJourney(params.get('view'))
+let bloom = false
+const sapling = createSapling()
+scene.add(sapling.group)
+const spread = rigWood(wood.scene)
 const tree = createTree(wood.scene)
 // Use the existing radial texture for a soft contact shadow and warm reflected light.
 const contact = halo()
@@ -69,13 +75,14 @@ const reflected = halo()
 reflected.position.set(0.07, 0.51, 0.94)
 reflected.scale.set(1.56, 2.36, 1)
 reflected.material.opacity = 0.29
-tree.add(contact, reflected)
+const buds = createBuds(tree.hearts)
+tree.add(contact, reflected, buds)
 const night = createNight()
 scene.add(night.sky)
 scene.add(tree)
 let tilt = 0
-let started: number | undefined
-let distance = Number(bloom)
+let previous = -1
+let distance = 0
 
 function frameCamera() {
   const aspect = main.clientWidth / main.clientHeight
@@ -134,76 +141,65 @@ function measure(time: number) {
 }
 
 function animatePlant(time: number, t: number) {
-  if (bloom) return
-  const elapsed = started === undefined ? 0 : (time - started) / 1000
-  const { fall, lift, distance: zoom, growth, flowers } = plantingPose(elapsed)
-  seed.rotation.y = t * 0.48 + tilt + fall * Math.PI
-  seed.rotation.z = 0.16 * Math.sin(t) * (1 - fall)
-  seed.position.y = (1.48 + 0.065 * Math.sin(t * 2)) * (1 - fall) + lift - fall * 0.24
-  seed.scale.setScalar(1 - 0.83 * fall)
-  seed.visible = fall < 1
+  const busy = journey.busy
+  const seconds = journey.sample(time, reduced.matches)
+  const p = plantingPose(seconds)
+  seed.rotation.y = Math.sin(t * 0.62) * 0.62 + tilt + p.fall * Math.PI
+  seed.rotation.z = 0.085 * Math.sin(t) * (1 - p.fall)
+  seed.position.y = (1.48 + 0.065 * Math.sin(t * 2)) * (1 - p.fall) + p.lift - p.fall * 0.24
+  seed.scale.setScalar(1.1 - 0.94 * p.fall)
   aura.position.y = seed.position.y
-  aura.material.opacity = 1 - fall
-  glow.intensity = 3 + 5 * Math.sin(Math.PI * fall)
-  if (started === undefined) return
-  distance = zoom
-  frameCamera()
-  tree.visible = growth > 0
-  tree.scale.setScalar(growth)
-  const { petals, hearts, leaves } = tree
-  leaves.count = Math.floor(leaves.instanceMatrix.count * Math.max(0, growth * 3 - 2))
-  petals.count = 5 * Math.floor(flowers * petals.instanceMatrix.count / 5)
-  hearts.count = petals.count / 5
-  if (flowers === 1 || reduced.matches) {
-    tree.scale.setScalar(1)
-    petals.count = petals.instanceMatrix.count
-    hearts.count = hearts.instanceMatrix.count
-    leaves.count = leaves.instanceMatrix.count
-    update(true)
+  sapling.grow(p, t)
+  if (seconds !== previous) {
+    previous = seconds
+    applyPose(p)
+  }
+  if (busy && !journey.busy) {
+    update()
     action.focus({ preventScroll: true })
   }
 }
 
-function update(showTree: boolean) {
-  started = undefined
-  bloom = showTree
-  distance = Number(bloom)
+function applyPose(p: ReturnType<typeof plantingPose>) {
+  distance = p.distance
   frameCamera()
-  tree.visible = bloom
-  night.sky.visible = bloom
-  soil.visible = !bloom
+  seed.visible = aura.visible = p.fall < 1
+  aura.material.opacity = 1 - p.fall
+  soil.visible = p.trunk < 0.24
+  glow.intensity = 3 + 5 * Math.sin(Math.PI * p.fall) - 2.15 * p.sprout
+  pool.material.opacity = 1 - 0.77 * p.sprout + 0.33 * p.flowers
+  pool.scale.set(1.6 + 2.2 * p.trunk, 0.42 + 0.24 * p.trunk, 1)
+  tree.visible = p.trunk > 0
+  tree.scale.set(p.trunk, 0.43 + 0.57 * p.trunk, p.trunk)
+  spread.value = p.branches
+  tree.leaves.count = Math.floor(tree.leaves.instanceMatrix.count * p.leaves)
+  buds.count = Math.floor(buds.instanceMatrix.count * p.buds)
+  tree.hearts.count = Math.floor(tree.hearts.instanceMatrix.count * p.flowers)
+  tree.petals.count = tree.hearts.count * 5
+  buds.visible = p.flowers < 1
+  bloom = night.sky.visible = p.flowers > 0
   key.color.setHex(bloom ? 0xd4dfff : 0xffedc9)
-  seed.visible = !bloom
-  aura.visible = !bloom
-  glow.intensity = bloom ? 0.85 : 3
-  pool.material.opacity = bloom ? 0.56 : 1
-  pool.scale.set(bloom ? 3.8 : 1.6, bloom ? 0.66 : 0.42, 1)
-  action.disabled = false
-  target.hidden = bloom
-  main.dataset.view = bloom ? 'bloom' : 'seed'
-  document.querySelector('h1')!.innerHTML = bloom
-    ? 'Chúc mừng sinh nhật <i>An</i>'
-    : 'Khu vườn <i>điều ước</i>'
-  action.textContent = bloom
-    ? 'Về hạt giống'
-    : (matchMedia('(pointer:coarse)').matches ? 'Chạm' : 'Nhấp') + ' vào hạt để gieo'
+}
+
+function update() {
+  const { stage, busy } = journey
+  action.disabled = busy
+  target.hidden = busy || stage.id !== 'seed'
+  main.dataset.view = busy && stage.id === 'seed' ? 'planting' : stage.id
+  main.dataset.night = String(stage.id === 'bloom' || (busy && stage.id === 'buds'))
+  document.querySelector('h1')!.innerHTML = stage.title
+  action.textContent = busy ? stage.busy : stage.action
   intervals.length = 0
   last = 0
 }
 
 target.onclick = action.onclick = () => {
-  if (started !== undefined) return
-  if (bloom || reduced.matches) {
-    update(!bloom)
-    draw(performance.now())
-  } else {
-    started = performance.now()
-    main.dataset.view = 'planting'
-    target.hidden = true
-    action.disabled = true
-    action.textContent = 'Đang gieo hạt…'
-  }
-  action.focus({ preventScroll: true })
+  if (journey.busy) return
+  const now = performance.now()
+  journey.advance(now)
+  update()
+  draw(now)
+  if (!journey.busy) action.focus({ preventScroll: true })
 }
 main.onpointermove = (e) => {
   if (!reduced.matches) tilt = (e.clientX / innerWidth - 0.5) * 1.3
@@ -215,6 +211,6 @@ function playback() {
 document.addEventListener('visibilitychange', playback)
 reduced.onchange = playback
 new ResizeObserver(resize).observe(main)
-update(bloom)
+update()
 resize()
 playback()
